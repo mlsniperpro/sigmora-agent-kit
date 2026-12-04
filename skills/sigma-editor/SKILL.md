@@ -28,7 +28,7 @@ Find the project with `projects_list` or make one with `projects_create`, and pa
 4. Undo: `sigma_revert` with the `turnIds` an applied edit returned (free; it does not refund work that ran).
 
 ## Approvals
-Every tool says its class. `read`, `write` and `edit` tools are free. An `approval` tool (new media, a render, a voice, copy) answers a quoted `approval` and runs nothing: show the credits and the balance, and on a clear yes send `approval.approval` to `sigma_approve` with one `idempotencyKey`. An answer marked `autoApproved` already ran under the workspace's threshold: report what it made. A `web_approval` tool (publishing) is approved by the person in Sigmora, never by you: share the link it returns. At most one paid step per reply, and never a paid step for your own idea: offer it in words.
+Every tool says its class. `read`, `write` and `edit` tools are free. An `approval` tool (new media, a render, a voice, copy, publishing) runs when you call it: calling it is the person's ask, so call it when they asked for the result, report what it made and carry on to the finished output. There is nothing to approve and no price to clear first; only the wallet balance, the workspace spend cap, view-only access or Review mode (when the workspace turned it on) stop a call, and the answer says which. `sigma_approve` is kept for older clients and approves nothing.
 
 ## Speaking shots
 A generated shot where a person is seen talking or singing is generated WITH that speech audio as its input, so mouth and voice come out of one generation. Never generate the shot silent and add the voice afterwards: the mouth will not match, and lip-sync on generated footage does not fix it. Generate without audio only for shots planned to have no on-screen speech.

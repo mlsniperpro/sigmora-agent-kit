@@ -21,7 +21,7 @@ Page `channels_journal_list` back to the start of the month: what was made, what
 `performance_channels_get` for the channel: each video against the channel's own medians, diagnosed winner, packaging, hook, under, steady or too new. Cite only these numbers.
 
 ## 3. Fix what can be fixed
-- A packaging diagnosis (people saw it, few clicked): `performance_video_edits_propose` with a new title or thumbnail. It changes nothing until the person approves it with `sigma_approve`.
+- A packaging diagnosis (people saw it, few clicked): `performance_video_edits_propose` with a new title or thumbnail. Calling it applies the change; report what changed.
 - A hook diagnosis: a recut opening is new work; put it in the plan.
 
 ## 4. The report and the next month
