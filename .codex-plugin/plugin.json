@@ -1,7 +1,7 @@
 {
   "name": "sigmora",
-  "version": "0.1.1",
-  "description": "Project-first media workflows, reviewable edits, and durable Sigmora jobs from Codex.",
+  "version": "0.2.0",
+  "description": "Make, edit and post video from Codex: UGC ads, shorts, dubbing, captions, slideshows and scheduling, with project-first media workflows and durable Sigmora jobs.",
   "author": {
     "name": "Sigmora",
     "email": "support@sigmora.org",

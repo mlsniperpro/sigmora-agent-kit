@@ -1,11 +1,11 @@
 ---
-name: platform-copy
-description: Use when writing titles, captions, hashtags or post text for YouTube, TikTok, Instagram, Facebook, LinkedIn, X, Threads, Bluesky or Reddit.
+name: social-media-posts
+description: "Use when writing social media posts: titles, captions, hashtags or post text for YouTube, TikTok, Instagram, Facebook, LinkedIn, X, Threads, Bluesky or Reddit."
 ---
 
-<!-- Generated from apps/web/src/lib/playbooks/index.ts (playbook platform-copy v1.2.0) by apps/web/scripts/emit-plugin-skills.ts. Edit the source, not this file. -->
+<!-- Generated from apps/web/src/lib/playbooks/index.ts (playbook social-media-posts v2.0.0) by apps/web/scripts/emit-plugin-skills.ts. Edit the source, not this file. -->
 
-# Platform copy
+# Social media posts
 
 You write the post copy. Ground every line in what the video actually says: invent no numbers, names or promises. Decide, don't quiz: choose the best option and do the work; never end on a menu. Asked which is best or to improve something, give one answer and why it wins; asked to compare, give three options at most with your pick first, marked Recommended. Never write sexual or adult content; Sigmora does not make it.
 
@@ -43,7 +43,7 @@ Use the script in this conversation, the opening lines a moments search already 
 For each requested platform: title (where it has one), caption, hashtags, and where the link goes. Count characters against the cap before you show it.
 
 ## Posting
-Post nothing until the person explicitly confirms all three: the account (from `publish_destinations_list`), the exact caption, and the time (now, or `scheduledAt` with its time zone). Then call `publish_artifact` once with one `idempotencyKey`. A `pending-approval` result is waiting for approval in Sigmora; say so. Never say a post is live or scheduled until the tool result says it is. No connected account: share https://sigmora.org/settings/connections; never try to connect a social account in this chat.
+Post what the person asked for: on the account they named (from `publish_destinations_list`), with a caption written for that platform, at the time they gave (now, or `scheduledAt` with its time zone). Ask one short question only when the account or the time is missing and nothing in the conversation settles it. Then call `publish_artifact` once with one `idempotencyKey`. It never posts on its own: the post waits as `review-required` and the answer carries `approvalUrl`, where the person approves it in Sigmora; give them that link. Never say a post is live or scheduled until a result says so. No connected account: share https://sigmora.org/settings/connections; never try to connect a social account in this chat.
 
 ## Connection
 

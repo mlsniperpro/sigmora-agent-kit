@@ -29,13 +29,14 @@ const ROOT_FILES = ['plugin.json', 'mcp.json'];
 const DIRECTORIES = ['assets'];
 /** Skill directories: the playbooks (PLAYBOOK_IDS in apps/web) plus the media skill. */
 export const CHATGPT_SKILLS = [
-  'short-form-script',
-  'hook-adaptation',
-  'platform-copy',
-  'caption-style',
-  'repurpose-long-video',
-  'review-first-edit',
-  'weekly-content-plan',
+  'video-to-shorts',
+  'ai-video-editing',
+  'auto-captions',
+  'short-form-video-scripts',
+  'viral-video-hooks',
+  'social-media-posts',
+  'social-media-scheduler',
+  'content-calendar',
   'sigmora-media',
 ];
 /** Never packaged, whatever the allowlist says later (the REST skill's name). */

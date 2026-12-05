@@ -1,10 +1,88 @@
-# Sigmora Agent Kit
+# Sigmora skills for AI agents
+
+<!-- pitch:start (generated from apps/web by scripts/emit-plugin-skills.ts) -->
+**Say what you want posted. Sigma makes it, edits it and posts it everywhere.**
+
+UGC ads with AI creators, shorts from your long videos, dubbing in your own voice, slideshows and captions, scheduled to TikTok, YouTube, Instagram, LinkedIn and 13 more, with the clicks each post brings in. These skills hold the whole method and work on their own; connect Sigmora and they finish the job.
+<!-- pitch:end -->
+
+## Install
+
+In Claude Code:
+
+```text
+/plugin marketplace add mlsniperpro/sigmora-agent-kit
+/plugin install sigmora@sigmora
+```
+
+In any agent that reads skills (Claude Code, Codex, Cursor, OpenCode, Gemini CLI and more):
+
+```sh
+npx skills add mlsniperpro/sigmora-agent-kit --skill '*'
+```
+
+Then connect Sigmora's MCP server, `https://api.sigmora.org/mcp`, in one step: [docs.sigmora.org/mcp-server](https://docs.sigmora.org/mcp-server). Without it the skills still do the parts that need no tool and say which steps need Sigmora.
+
+## Ask for it the way you would say it
+
+- "Make a UGC ad for my serum with a creator holding the bottle."
+- "Turn this podcast episode into 10 shorts and post one a day."
+- "Dub my last YouTube video into Spanish in my own voice."
+- "Copy the format of this TikTok slideshow for my app."
+
+## Skills
+
+<!-- skills-table:start (generated from apps/web/src/lib/playbooks by scripts/emit-plugin-skills.ts) -->
+| Skill | What it makes |
+| --- | --- |
+| `ai-ugc-videos` | UGC product ads: a creator holding or using the product, about 12 seconds, vertical, from a product link |
+| `ai-influencer` | A consistent AI creator with a face, an identity kit and a voice, reused in every video |
+| `ai-video-ads` | Short video ads from a brief: scene plan, first frames, generated scenes, voiceover and music |
+| `tiktok-slideshows` | TikTok photo slideshows and Instagram carousels, with variant hooks and post drafts |
+| `video-to-shorts` | Standalone vertical shorts cut from a long video, each with its own hook, captions and copy |
+| `podcast-clips` | Captioned vertical clips of the best podcast answers, for every new episode |
+| `ai-video-editing` | Edits made from the transcript: cuts, filler and pause removal, trims, captions, B-roll, full edits |
+| `auto-captions` | Burned-in captions in a chosen look, word-by-word highlights included, placed clear of platform buttons |
+| `ai-dubbing` | Dubbed versions in other languages in the speaker's own voice, with optional lip-sync, or translated subtitles |
+| `voice-cloning` | Their own voice cloned from one take, designed voices, voiceovers and fixed lines in that voice |
+| `short-form-video-scripts` | Scripts for TikToks, Reels and Shorts: hook, beats, visuals and timing at 145 words a minute |
+| `viral-video-hooks` | Hooks that hold the first two seconds, and original videos rebuilt on a working post's hook |
+| `social-media-posts` | A different caption, title and hashtags for each platform, inside its limits, with the link where it belongs |
+| `social-media-scheduler` | Posts scheduled or published to every connected account at the audience's local peak times |
+| `content-calendar` | A 7-day posting plan grounded in what is working now, filled and scheduled |
+| `social-media-analytics` | How each post did against the account's usual, the first fix, and what to make more of |
+| `youtube-automation` | A channel your agent runs inside the person's brief: edits, Shorts, uploads, comment digests, monthly review |
+| `sigmora-media` | Project media, uploads, reviewable edits and jobs on any MCP host |
+<!-- skills-table:end -->
+
+## Made with Sigmora
+
+<!-- showcase:start (generated from apps/web/src/lib/showcase.ts by scripts/emit-plugin-skills.ts) -->
+<table>
+<tr>
+<td align="center" width="25%"><a href="https://youtube.com/shorts/1UzH8a7Uthk"><img src="https://sigmora.org/showcase/ai-creators-none-exist.jpg" alt="None of these creators exist" width="180"></a><br><sub>None of these creators exist</sub></td>
+<td align="center" width="25%"><a href="https://youtube.com/shorts/eoqMa1Ac7IE"><img src="https://sigmora.org/showcase/sorting-race.jpg" alt="Bubble sort came dead last" width="180"></a><br><sub>Bubble sort came dead last</sub></td>
+<td align="center" width="25%"><a href="https://youtube.com/shorts/VF6gxbqwf_g"><img src="https://sigmora.org/showcase/sleep-fix.jpg" alt="One sleep rule, 7 languages" width="180"></a><br><sub>One sleep rule, 7 languages</sub></td>
+<td align="center" width="25%"><a href="https://youtube.com/shorts/syWyFiOZ9r8"><img src="https://sigmora.org/showcase/anti-budget.jpg" alt="“Budgets don’t work.” Here’s what does" width="180"></a><br><sub>“Budgets don’t work.” Here’s what does</sub></td>
+</tr>
+</table>
+
+Each one was made and published with Sigmora. Tap a poster to watch it.
+<!-- showcase:end -->
+
+## Why these skills
+
+- **The method is in the open.** Hook rules, length budgets, caption limits, platform rules and the editing taste Sigma itself uses are written into each skill, so it is useful before you connect anything.
+- **Only what is live.** Every tool a skill names is on Sigmora's production MCP server today; a test fails the release when one is not.
+- **AI creators, labelled as AI.** No fake accounts, no tricks platforms punish.
+
+## Setup details
 
 `@sigmora/agent-kit` is the versioned, dependency-free integration bundle for using Sigmora as a project-scoped media backend from agent hosts. It ships one portable media skill, native Codex/Claude/ZCode manifests, current host configuration templates, and a Node.js CLI for safe configuration and local media upload.
 
 Node.js 20 or newer is required. The package has zero runtime dependencies.
 
-## Authentication boundary
+### Authentication boundary
 
 Create a Sigmora workspace API key and export it in the process that launches the host or CLI:
 
@@ -18,7 +96,7 @@ OAuth-discovery hosts (Antigravity, Qwen Code, Cursor, Gemini CLI) sign in throu
 
 Authenticated CLI traffic defaults to the canonical `https://api.sigmora.org` origin. A project-controlled `SIGMORA_API_BASE_URL` or `SIGMORA_MCP_URL` cannot redirect the bearer key to another host: any noncanonical origin, including localhost development servers, requires the separate `--allow-custom-origin` command-line acknowledgement. Treat that flag as a trust-boundary decision, not routine configuration.
 
-## Native plugin entry points
+### Native plugin entry points
 
 - Codex: `.codex-plugin/plugin.json`, the root `.mcp.json`, and `skills/sigmora-media/`.
 - Claude Code: `.claude-plugin/plugin.json`, `templates/claude/.mcp.json`, and the portable skill.
@@ -35,7 +113,7 @@ The host manifests derive their name, version, author, license and (for Codex) b
 
 Claude Code can also test the bundle directly with its local plugin-directory option. ZCode can import the marketplace or plugin directory from its Plugins UI.
 
-## Configuration templates
+### Configuration templates
 
 Templates live under `templates/` and intentionally keep the wrapper thin:
 
@@ -55,7 +133,7 @@ Templates live under `templates/` and intentionally keep the wrapper thin:
 
 Cursor and Gemini are config-only fallbacks, not marketplace packages. Antigravity, Qwen, Cursor, and Gemini sign in with OAuth, discovered from the MCP endpoint's protected-resource metadata (`sigmora doctor --host <host> --network` checks it); their templates deliberately avoid undocumented environment interpolation in remote authorization headers.
 
-## Safe configuration
+### Safe configuration
 
 Project scope is the default. Install one host or all supported host configurations:
 
@@ -86,7 +164,7 @@ sigmora uninstall --host claude --dry-run
 sigmora uninstall --host claude
 ```
 
-## Diagnostics
+### Diagnostics
 
 ```sh
 sigmora doctor --host claude
@@ -95,7 +173,7 @@ sigmora doctor --host claude --network --json
 
 `doctor` checks Node.js, the selected host's authentication mode, exact host configuration, and provider-secret references. With `--network`, environment-authenticated hosts must initialize MCP, send `notifications/initialized`, verify the full required Sigmora tool inventory, and complete an authenticated, read-only `capabilities_list` call with the typed v1 capability shape; an arbitrary nonempty key or arbitrary MCP content cannot pass. OAuth hosts must publish protected-resource metadata containing a secure authorization server. Offline OAuth doctor runs are intentionally not-ready because they cannot prove that deployment prerequisite. The doctor never performs an interactive login, prints the key, or sends unrelated environment variables.
 
-## Upload local media
+### Upload local media
 
 Every upload requires an existing project binding:
 
@@ -117,7 +195,7 @@ A restart prepare carries `restartUploadId`, a new deterministic prepare key, an
 
 The Sigmora bearer key is sent only to the trusted Sigmora API origin. Signed storage requests receive only the short-lived URL and noncredential storage headers supplied by the prepare response. Storage URLs must be HTTPS, contain no URL credentials, and match the built-in Backblaze B2/Cloudflare R2 suffix allowlist or an explicitly supplied repeatable `--storage-host HOST`; signed URL query strings are scrubbed from errors. Redirects are rejected. Progress is written to stderr; the final result goes to stdout, so `--json` is pipeline-safe.
 
-## Project and review behavior
+### Project and review behavior
 
 The portable skill enforces:
 
@@ -135,11 +213,11 @@ For one-off creator-led product videos, the MCP surface also exposes the outcome
 
 See `examples/` for local upload, review-first editing, provider-limit continuation, partner handling, and the non-secret project-binding shape. A real `.sigmora/project.json` binding should remain uncommitted.
 
-## Publishing
+### Publishing
 
 `@sigmora/agent-kit` publishes from the public mirror, never from the private monorepo, because npm attaches a provenance statement only for a public source repository. The mirror carries `.github/workflows/publish.yml` (this directory's copy is inert in the monorepo): pushing a tag `agent-kit-v<package.json version>` to the mirror runs the kit's tests and `npm publish --provenance --access public`. Configure an npm trusted publisher for the mirror's `publish.yml`, or an `NPM_TOKEN` secret in the mirror for the first publish.
 
-## Package verification
+### Package verification
 
 From this directory:
 
@@ -151,13 +229,13 @@ npm run package:check
 
 `validate` checks every host template's required endpoint/auth shape, strict-JSON templates, manifest/version alignment, dependency policy, executable CLI wiring, and secret references. `package:check` verifies the actual `npm pack --dry-run` file list. Codex plugin and portable-skill validators are additional repository release gates.
 
-## External release gates
+### External release gates
 
 This bundle can be validated locally without production credentials. Public rollout still requires server deployment of the upload control plane, native marketplace review where applicable, provider-terms review, and recorded live-host certification against a dedicated Sigmora test workspace. Paid render and partner-credit scenarios must run only in an explicitly authorized sandbox.
 
-## Sigma skill (REST)
+### Sigma skill (REST)
 
-`rest-skill/sigmora/` drives Sigma, Sigmora's co-editor, over `/v1/sigma` with a member API key and a dependency-free Node script (`rest-skill/sigmora/scripts/sigmora.mjs`). It sits outside `skills/` on purpose: the Claude Code, Codex and ZCode plugins load everything in `skills/` (the seven playbooks and `sigmora-media`), and this skill needs `SIGMORA_API_KEY` and bills each Sigma turn, which an OAuth MCP install never does. Install it on its own with `npx skills add https://sigmora.org/kit/sigmora-skill.zip`; sigmora.org serves that archive from the same files. It is not part of the ChatGPT bundle, where the host model is the brain and Sigmora runs no inference.
+`rest-skill/sigmora/` drives Sigma, Sigmora's co-editor, over `/v1/sigma` with a member API key and a dependency-free Node script (`rest-skill/sigmora/scripts/sigmora.mjs`). It sits outside `skills/` on purpose: the Claude Code, Codex and ZCode plugins load everything in `skills/` (the playbook skills and `sigmora-media`), and this skill needs `SIGMORA_API_KEY` and bills each Sigma turn, which an OAuth MCP install never does. Install it on its own with `npx skills add https://sigmora.org/kit/sigmora-skill.zip`; sigmora.org serves that archive from the same files. It is not part of the ChatGPT bundle, where the host model is the brain and Sigmora runs no inference.
 
 ## License
 

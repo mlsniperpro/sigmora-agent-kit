@@ -1,7 +1,7 @@
 {
   "name": "@sigmora/agent-kit",
-  "version": "0.1.1",
-  "description": "Portable Sigmora media skill, host MCP templates, and a safe local upload/configuration CLI.",
+  "version": "0.2.0",
+  "description": "Skills for AI agents that make, edit and post video: UGC ads, AI influencers, shorts, podcast clips, dubbing, voice cloning, captions, slideshows and scheduling, with host MCP templates and a safe upload CLI.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -48,10 +48,24 @@
   },
   "keywords": [
     "sigmora",
-    "codex",
+    "claude-skills",
+    "agent-skills",
     "claude-code",
+    "codex",
     "mcp",
+    "ai-ugc",
+    "ugc-ads",
+    "video-ads",
+    "ai-influencer",
+    "tiktok-slideshows",
+    "shorts",
+    "podcast-clips",
+    "ai-dubbing",
+    "voice-cloning",
+    "captions",
     "video-editing",
+    "social-media-scheduler",
+    "youtube-automation",
     "agent-skill"
   ]
 }

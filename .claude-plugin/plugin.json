@@ -1,7 +1,7 @@
 {
   "name": "sigmora",
-  "version": "0.1.1",
-  "description": "Project-first, review-first Sigmora media workflows for Claude Code.",
+  "version": "0.2.0",
+  "description": "Make, edit and post video from Claude Code: UGC ads, shorts, dubbing, captions, slideshows and scheduling, with project-first Sigmora media workflows.",
   "author": {
     "name": "Sigmora",
     "email": "support@sigmora.org",

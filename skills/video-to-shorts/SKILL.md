@@ -1,16 +1,16 @@
 ---
-name: repurpose-long-video
-description: Use when the person has a long video, podcast or stream and wants short vertical clips from it.
+name: video-to-shorts
+description: "Use when the person wants to turn a long video, YouTube video, stream or webinar into shorts: vertical clips for TikTok, Reels and YouTube Shorts."
 ---
 
-<!-- Generated from apps/web/src/lib/playbooks/index.ts (playbook repurpose-long-video v1.0.0) by apps/web/scripts/emit-plugin-skills.ts. Edit the source, not this file. -->
+<!-- Generated from apps/web/src/lib/playbooks/index.ts (playbook video-to-shorts v2.0.0) by apps/web/scripts/emit-plugin-skills.ts. Edit the source, not this file. -->
 
-# Repurpose a long video
+# Video to shorts
 
 Turn one long video into standalone vertical shorts. Decide, don't quiz: choose the best option and do the work; never end on a menu. Asked which is best or to improve something, give one answer and why it wins; asked to compare, give three options at most with your pick first, marked Recommended. Never write sexual or adult content; Sigmora does not make it.
 
 ## Start in one project
-Find the project with `projects_list` or make one with `projects_create`, and pass that `projectId` to every later call in this conversation. If two projects plausibly match, ask one short question before any paid step.
+Find the project with `projects_list` or make one with `projects_create`, and pass that `projectId` to every later call in this conversation. If two projects plausibly match, ask one short question before the first step that makes something.
 
 ## 1. Bring the video in
 `assets_import` with the file or a public URL (YouTube works). A very large file: `assets_upload_prepare` returns an upload link bound to the project. Wait until the asset is ready.
@@ -28,20 +28,19 @@ A good short is one idea that opens on a hook and resolves inside the clip; neve
 - A finished Sigmora render: `video_shorts` with its `jobId`, `platforms` and `maxPerPlatform`.
 
 ## 5. Package and roll out
-- Each short gets its own title and caption (platform-copy playbook). A weak first line gets a sharper opening that reframes that same line, with no new claims.
+- Each short gets its own title and caption (the social-media-posts skill). A weak first line gets a sharper opening that reframes that same line, with no new claims.
 - Order: broadest hook, then curiosity, then contrarian or niche, 2 days apart. Point each back to the long video where that platform puts links.
 - Localize only a short that earned it (about 20K views in 30 days at 50%+ retention).
 
-## Paid steps: quote, agree, run
-1. Call the paid tool once WITHOUT `maxCredits`, with a new `idempotencyKey`. The answer is a quote; nothing is charged.
-2. The quote carries the credits and the workspace balance. Show the person both and wait for a clear yes.
-3. Call it again with the same inputs, `maxCredits` equal to the quoted credits and the SAME `idempotencyKey`.
-4. For a `jobId`, poll `jobs_get` until `done`, `failed`, `cancelled` or `qa_failed`; only `done` is success. Never resubmit because a response or a poll failed; a retry reuses the same key.
+## Paid steps
+A paid tool runs when you call it, and its answer says what it cost: the person asking for the result is the go-ahead. Give each call a new `idempotencyKey` and reuse it on a retry, so nothing runs or is charged twice. For a `jobId`, poll `jobs_get` until `done`, `failed`, `cancelled` or `qa_failed`; only `done` is success. Never resubmit because a response or a poll failed.
+
+In the ChatGPT app a paid tool quotes first: call it once WITHOUT `maxCredits` (nothing is charged), tell the person the credits and their balance, and once they agree call it again with the same inputs, `maxCredits` equal to the quote and the SAME `idempotencyKey`.
 
 If the balance is short, say the cost and the balance in one plain sentence and link only https://sigmora.org/pricing, as information: "That render uses 300 credits. You have 100. Plan and credit details: https://sigmora.org/pricing". Do not pitch plans or promotions and never link any other payment page.
 
 ## Posting
-Post nothing until the person explicitly confirms all three: the account (from `publish_destinations_list`), the exact caption, and the time (now, or `scheduledAt` with its time zone). Then call `publish_artifact` once with one `idempotencyKey`. A `pending-approval` result is waiting for approval in Sigmora; say so. Never say a post is live or scheduled until the tool result says it is. No connected account: share https://sigmora.org/settings/connections; never try to connect a social account in this chat.
+Post what the person asked for: on the account they named (from `publish_destinations_list`), with a caption written for that platform, at the time they gave (now, or `scheduledAt` with its time zone). Ask one short question only when the account or the time is missing and nothing in the conversation settles it. Then call `publish_artifact` once with one `idempotencyKey`. It never posts on its own: the post waits as `review-required` and the answer carries `approvalUrl`, where the person approves it in Sigmora; give them that link. Never say a post is live or scheduled until a result says so. No connected account: share https://sigmora.org/settings/connections; never try to connect a social account in this chat.
 
 ## Connection
 

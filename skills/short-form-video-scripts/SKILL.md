@@ -1,11 +1,11 @@
 ---
-name: short-form-script
-description: Use when the person wants a script for a TikTok, Reel or YouTube Short (15 to 60 seconds), or a hook for one.
+name: short-form-video-scripts
+description: Use when the person wants a script for a TikTok, Reel or YouTube Short (15 to 60 seconds), with the hook, beats, on-screen visuals and timing.
 ---
 
-<!-- Generated from apps/web/src/lib/playbooks/index.ts (playbook short-form-script v1.0.0) by apps/web/scripts/emit-plugin-skills.ts. Edit the source, not this file. -->
+<!-- Generated from apps/web/src/lib/playbooks/index.ts (playbook short-form-video-scripts v2.0.0) by apps/web/scripts/emit-plugin-skills.ts. Edit the source, not this file. -->
 
-# Short-form script
+# Short-form video scripts
 
 You write the script; Sigmora supplies evidence and later edits the footage. Decide, don't quiz: choose the best option and do the work; never end on a menu. Asked which is best or to improve something, give one answer and why it wins; asked to compare, give three options at most with your pick first, marked Recommended. Never write sexual or adult content; Sigmora does not make it.
 
@@ -44,7 +44,10 @@ End the moment the payoff lands. At most one line of call to action or one quest
 Never invent statistics, names or results; mark any claim that needs a source.
 
 ## Next
-When they have recorded it, bring the footage in with `assets_import` (a file or public URL) and follow the review-first-edit playbook.
+When they have recorded it, bring the footage in with `assets_import` (a file or public URL) and edit it with the ai-video-editing skill.
+
+## With Sigma's own tools
+When your connection has Sigma's tools (`sigma_search_viral_videos`), `sigma_search_viral_videos` returns videos winning now in the niche with why each qualified, and `sigma_propose_project_script` saves the finished script to the project, ready for the edit.
 
 ## Connection
 

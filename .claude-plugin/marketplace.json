@@ -1,6 +1,6 @@
 {
   "name": "sigmora",
-  "description": "Sigmora's agent kit for Claude Code: review-first media skills and the Sigmora MCP server.",
+  "description": "Sigmora's skills for Claude Code: UGC ads with AI creators, shorts, podcast clips, dubbing, captions, slideshows and scheduling, with the Sigmora MCP server.",
   "owner": {
     "name": "Sigmora",
     "email": "support@sigmora.org",
@@ -10,7 +10,7 @@
     {
       "name": "sigmora",
       "source": "./",
-      "description": "Edit, caption, render and schedule short-form video from Claude Code with your Sigmora workspace.",
+      "description": "Make, edit and post video from Claude Code: UGC ads, shorts, dubbing in your own voice, captions, slideshows and scheduling, in your Sigmora workspace.",
       "category": "productivity",
       "homepage": "https://docs.sigmora.org/mcp-server"
     }

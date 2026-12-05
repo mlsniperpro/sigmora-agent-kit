@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sigmora",
-  "version": "0.1.1",
-  "description": "Edit, caption, render and schedule short-form video from a conversation. Your assistant plans and writes; Sigmora does the media work in your own Sigmora workspace.",
+  "version": "0.2.0",
+  "description": "Make, edit and post video from a conversation: UGC ads with AI creators, shorts from long videos, dubbing in your own voice, captions, slideshows and scheduling. Your assistant plans and writes; Sigmora does the media work in your own Sigmora workspace.",
   "author": {
     "name": "Sigmora",
     "email": "support@sigmora.org",
@@ -10,7 +10,7 @@
   },
   "homepage": "https://sigmora.org/chatgpt",
   "license": "MIT",
-  "keywords": ["video", "editing", "captions", "shorts", "scheduling", "content"],
+  "keywords": ["video", "editing", "ugc", "ai-ugc", "video-ads", "shorts", "dubbing", "voice-cloning", "captions", "slideshows", "scheduling", "content"],
   "extensions": {
     "com.openai": {
       "interface": {

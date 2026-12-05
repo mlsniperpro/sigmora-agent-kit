@@ -122,27 +122,31 @@ test('Codex, Claude Code and ZCode load skills, MCP and icons from the plugin ro
 // plugin root whatever the manifest says, so the paid REST `sigmora` skill
 // (SIGMORA_API_KEY, Sigma turns billed as inference) lives in `rest-skill/`,
 // outside every native skills root (W5R1-REGRESSION-01).
-// The five run-my-channel playbooks (comments-digest, episode-to-shorts,
-// footage-to-finished-video, monthly-review, publish-and-schedule) came with
-// channel autopilot (e0ed551ae); they stay out of the ChatGPT package only.
+// The playbooks are the search-led skills catalogue
+// (docs/launch/GHOSTFEED-LESSONS-POSITIONING-AND-SKILLS.md §3); the ones built on
+// Sigma's own tools or the channel tools stay out of the ChatGPT package only.
 const NATIVE_SKILLS = [
-  'caption-style',
-  'comments-digest',
-  'episode-to-shorts',
-  'footage-to-finished-video',
-  'hook-adaptation',
-  'monthly-review',
-  'platform-copy',
-  'publish-and-schedule',
-  'repurpose-long-video',
-  'review-first-edit',
-  'short-form-script',
-  'sigma-editor',
+  'ai-dubbing',
+  'ai-influencer',
+  'ai-ugc-videos',
+  'ai-video-ads',
+  'ai-video-editing',
+  'auto-captions',
+  'content-calendar',
+  'podcast-clips',
+  'short-form-video-scripts',
   'sigmora-media',
-  'weekly-content-plan',
+  'social-media-analytics',
+  'social-media-posts',
+  'social-media-scheduler',
+  'tiktok-slideshows',
+  'video-to-shorts',
+  'viral-video-hooks',
+  'voice-cloning',
+  'youtube-automation',
 ];
 
-test('every native host loads exactly the 13 playbooks and sigmora-media, never the REST skill (W5R1-REGRESSION-01)', async () => {
+test('every native host loads exactly the playbook skills and sigmora-media, never the REST skill (W5R1-REGRESSION-01)', async () => {
   const autoDiscovered = (await readdir(join(KIT_ROOT, 'skills'), { withFileTypes: true }))
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)

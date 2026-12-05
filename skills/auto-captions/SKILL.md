@@ -1,11 +1,11 @@
 ---
-name: caption-style
-description: Use when the person wants on-screen captions or subtitles on a video, or asks how they should look.
+name: auto-captions
+description: "Use when the person wants auto captions or subtitles on a video: word-by-word animated captions, burned in, styled and kept clear of platform buttons."
 ---
 
-<!-- Generated from apps/web/src/lib/playbooks/index.ts (playbook caption-style v1.0.0) by apps/web/scripts/emit-plugin-skills.ts. Edit the source, not this file. -->
+<!-- Generated from apps/web/src/lib/playbooks/index.ts (playbook auto-captions v2.0.0) by apps/web/scripts/emit-plugin-skills.ts. Edit the source, not this file. -->
 
-# Caption style
+# Auto captions
 
 Pick the caption look and apply it. Decide, don't quiz: choose the best option and do the work; never end on a menu. Asked which is best or to improve something, give one answer and why it wins; asked to compare, give three options at most with your pick first, marked Recommended. Never write sexual or adult content; Sigmora does not make it.
 
@@ -32,11 +32,13 @@ On vertical video the engine keeps captions above the bottom ~28% so platform bu
 - Break after a sentence ends; after a comma or clause once the line has 4 words or 18 characters.
 - Never end a line on a, the, of, to, in, for, with, and, or, but, is, was, will, your, its: move it to the next line.
 
-## Paid steps: quote, agree, run
-1. Call the paid tool once WITHOUT `maxCredits`, with a new `idempotencyKey`. The answer is a quote; nothing is charged.
-2. The quote carries the credits and the workspace balance. Show the person both and wait for a clear yes.
-3. Call it again with the same inputs, `maxCredits` equal to the quoted credits and the SAME `idempotencyKey`.
-4. For a `jobId`, poll `jobs_get` until `done`, `failed`, `cancelled` or `qa_failed`; only `done` is success. Never resubmit because a response or a poll failed; a retry reuses the same key.
+## With Sigma's own tools
+When your connection has Sigma's tools (`sigma_edit_composition`), `sigma_edit_composition` with `captionPreset` (any look above, the kinetic ones included) and `captionsBurnIn: true` sets them on the open cut in one free revision that can be undone. Captions in other languages: the ai-dubbing skill (`sigma_translate_composition` with `output` subtitles).
+
+## Paid steps
+A paid tool runs when you call it, and its answer says what it cost: the person asking for the result is the go-ahead. Give each call a new `idempotencyKey` and reuse it on a retry, so nothing runs or is charged twice. For a `jobId`, poll `jobs_get` until `done`, `failed`, `cancelled` or `qa_failed`; only `done` is success. Never resubmit because a response or a poll failed.
+
+In the ChatGPT app a paid tool quotes first: call it once WITHOUT `maxCredits` (nothing is charged), tell the person the credits and their balance, and once they agree call it again with the same inputs, `maxCredits` equal to the quote and the SAME `idempotencyKey`.
 
 If the balance is short, say the cost and the balance in one plain sentence and link only https://sigmora.org/pricing, as information: "That render uses 300 credits. You have 100. Plan and credit details: https://sigmora.org/pricing". Do not pitch plans or promotions and never link any other payment page.
 
