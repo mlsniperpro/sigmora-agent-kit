@@ -43,15 +43,15 @@ Then connect Sigmora's MCP server, `https://api.sigmora.org/mcp`, in one step: [
 | `podcast-clips` | Captioned vertical clips of the best podcast answers, for every new episode |
 | `ai-video-editing` | Edits made from the transcript: cuts, filler and pause removal, trims, captions, B-roll, full edits |
 | `auto-captions` | Burned-in captions in a chosen look, word-by-word highlights included, placed clear of platform buttons |
-| `ai-dubbing` | Dubbed versions in other languages in the speaker's own voice, with optional lip-sync, or translated subtitles |
+| `ai-dubbing` | Dubbed versions in other languages in the speaker's own voice, lip-synced if wanted, or translated subtitles |
 | `voice-cloning` | Their own voice cloned from one take, designed voices, voiceovers and fixed lines in that voice |
 | `short-form-video-scripts` | Scripts for TikToks, Reels and Shorts: hook, beats, visuals and timing at 145 words a minute |
 | `viral-video-hooks` | Hooks that hold the first two seconds, and original videos rebuilt on a working post's hook |
-| `social-media-posts` | A different caption, title and hashtags for each platform, inside its limits, with the link where it belongs |
+| `social-media-posts` | A caption, title and hashtags written for each platform, inside its limits, with the link where it belongs |
 | `social-media-scheduler` | Posts scheduled or published to every connected account at the audience's local peak times |
 | `content-calendar` | A 7-day posting plan grounded in what is working now, filled and scheduled |
 | `social-media-analytics` | How each post did against the account's usual, the first fix, and what to make more of |
-| `youtube-automation` | A channel your agent runs inside the person's brief: edits, Shorts, uploads, comment digests, monthly review |
+| `youtube-automation` | A channel your agent runs to a brief: edits, Shorts, uploads, comment digests and a monthly review |
 | `sigmora-media` | Project media, uploads, reviewable edits and jobs on any MCP host |
 <!-- skills-table:end -->
 
