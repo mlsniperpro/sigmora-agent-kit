@@ -11,14 +11,14 @@ UGC ads with AI creators, shorts from your long videos, dubbing in your own voic
 In Claude Code:
 
 ```text
-/plugin marketplace add mlsniperpro/sigmora-agent-kit
+/plugin marketplace add mlsniperpro/sigmora-skills
 /plugin install sigmora@sigmora
 ```
 
 In any agent that reads skills (Claude Code, Codex, Cursor, OpenCode, Gemini CLI and more):
 
 ```sh
-npx skills add mlsniperpro/sigmora-agent-kit --skill '*'
+npx skills add mlsniperpro/sigmora-skills --skill '*'
 ```
 
 Then connect Sigmora's MCP server, `https://api.sigmora.org/mcp`, in one step: [docs.sigmora.org/mcp-server](https://docs.sigmora.org/mcp-server). Without it the skills still do the parts that need no tool and say which steps need Sigmora.

@@ -2,7 +2,7 @@
 #
 # This file is inert in the Sigmora monorepo (GitHub only runs workflows under
 # the repository root's .github/workflows) and becomes active in the public
-# mirror https://github.com/mlsniperpro/sigmora-agent-kit, which the
+# mirror https://github.com/mlsniperpro/sigmora-skills, which the
 # monorepo's mirror-agent-kit.yml fills with
 # `git subtree split --prefix plugins/sigmora`. npm refuses provenance from a
 # private source repository, so publishing happens only there.
@@ -15,7 +15,7 @@
 #
 # One-time setup in the public mirror:
 #   Option A (preferred): npm trusted publisher for @sigmora/agent-kit with
-#     repository owner `mlsniperpro`, repository `sigmora-agent-kit`, workflow
+#     repository owner `mlsniperpro`, repository `sigmora-skills`, workflow
 #     `publish.yml`, and no NPM_TOKEN secret.
 #   Option B (first publish of the unclaimed name, or fallback): a granular npm
 #     token with publish rights on the @sigmora scope, stored as the mirror's

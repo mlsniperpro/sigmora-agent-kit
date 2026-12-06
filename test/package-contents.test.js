@@ -42,6 +42,6 @@ test('the scoped package publishes publicly, with provenance, from the public mi
   assert.equal(pkg.publishConfig?.access, 'public');
   assert.equal(pkg.publishConfig?.provenance, true);
   // npm checks that the provenance source repository matches repository.url.
-  assert.equal(pkg.repository?.url, 'git+https://github.com/mlsniperpro/sigmora-agent-kit.git');
+  assert.equal(pkg.repository?.url, 'git+https://github.com/mlsniperpro/sigmora-skills.git');
   assert.equal(pkg.repository?.directory, undefined, 'the mirror root is the package');
 });

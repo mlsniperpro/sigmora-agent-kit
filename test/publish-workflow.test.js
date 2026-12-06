@@ -85,14 +85,14 @@ test('the monorepo mirrors plugins/sigmora from main only, with a main-only envi
   );
   assert.match(workflow, /^ {8}uses: \.\/\.github\/actions\/mirror-subtree\n/m);
   assert.match(workflow, /^ {10}prefix: plugins\/sigmora\n/m);
-  assert.match(workflow, /^ {10}remote: git@github\.com:mlsniperpro\/sigmora-agent-kit\.git\n/m);
+  assert.match(workflow, /^ {10}remote: git@github\.com:mlsniperpro\/sigmora-skills\.git\n/m);
   assert.match(workflow, /^ {10}deploy-key: \$\{\{ secrets\.AGENT_KIT_MIRROR_DEPLOY_KEY \}\}\n/m);
   const action = await readFile(join(REPOSITORY_ROOT, '.github/actions/mirror-subtree/action.yml'), 'utf8');
   assert.doesNotMatch(action, /secrets\.|secrets\[/);
   assert.match(action, /git push "\$MIRROR_REMOTE" mirror-split:refs\/heads\/main\n/);
   assert.doesNotMatch(action, /--force|\+mirror-split/);
   const pkg = JSON.parse(await readFile(join(KIT_ROOT, 'package.json'), 'utf8'));
-  assert.equal(pkg.repository.url, 'git+https://github.com/mlsniperpro/sigmora-agent-kit.git');
+  assert.equal(pkg.repository.url, 'git+https://github.com/mlsniperpro/sigmora-skills.git');
 });
 
 test('no monorepo workflow publishes the agent kit or holds an npm token for it', monorepoOnly, async () => {
