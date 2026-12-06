@@ -42,7 +42,7 @@ Find the project with `projects_list` or make one with `projects_create` (with a
 
 ## With Sigma's own tools
 When your connection has Sigma's tools (`sigma_read_project_state`), you drive the hands Sigma itself uses, so the person sees one editor whichever AI is driving.
-1. Read before you cut: `sigma_read_project_state`, then `sigma_read_project_transcript` or `sigma_find_transcript_phrase` to locate edits by what was said.
+1. Read before you cut: `sigma_read_project_state`, then `sigma_read_project_transcript` or `sigma_find_transcript_phrase` to locate edits by what was said. `sigma_watch_cut` watches the whole cut by edit second (what each stretch shows, energy, measured brightness, what is over it) and marks black gaps, dark picture, one calm shot held 8 s or more, wordless stretches and files not looked at yet: read it before placing B-roll or tightening pace, and fill, brighten, cover or cut what it marks.
 2. Change the cut with `sigma_edit_composition`, `sigma_remove_filler_words`, `sigma_shorten_word_gaps` or `sigma_trim_to_duration`. Each answers a signed proposal in `mode: "review"`; apply it with `sigma_apply`, or call the tool with `mode: "apply"` when the person asked for the change. Several changes: one call after another, each on the result of the last.
 3. Never switch composition and never treat a stale revision as current. A `stale_proposal` refusal means the cut moved: read the state again and propose again.
 4. Undo: `sigma_revert` with the `turnIds` an applied edit returned (free; it does not refund work that ran).
