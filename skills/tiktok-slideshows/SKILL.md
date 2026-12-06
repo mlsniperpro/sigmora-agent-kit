@@ -10,7 +10,7 @@ description: Use when the person wants a TikTok slideshow, photo carousel or Ins
 Make a photo slideshow (TikTok photo mode, Instagram carousel) people swipe to the end. Decide, don't quiz: choose the best option and do the work; never end on a menu. Asked which is best or to improve something, give one answer and why it wins; asked to compare, give three options at most with your pick first, marked Recommended. Never write sexual or adult content; Sigmora does not make it.
 
 ## Start in one project
-Find the project with `projects_list` or make one with `projects_create`, and pass that `projectId` to every later call in this conversation. If two projects plausibly match, ask one short question before the first step that makes something.
+Find the project with `projects_list` or make one with `projects_create` (with a new `idempotencyKey`; a retry reuses it), and pass that `projectId` to every later call in this conversation. If two projects plausibly match, ask one short question before the first step that makes something.
 
 ## What makes a slideshow work
 - Slide 1 is the hook: one short heading that promises what the last slide pays off. That is slide 1's whole job.

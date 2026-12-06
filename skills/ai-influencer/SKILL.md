@@ -10,7 +10,7 @@ description: "Use when the person wants an AI influencer or AI creator: a consis
 Create a fictional adult AI creator the person can reuse across videos and ads, with the same face and voice every time. Decide, don't quiz: choose the best option and do the work; never end on a menu. Asked which is best or to improve something, give one answer and why it wins; asked to compare, give three options at most with your pick first, marked Recommended. Never write sexual or adult content; Sigmora does not make it.
 
 ## Start in one project
-Find the project with `projects_list` or make one with `projects_create`, and pass that `projectId` to every later call in this conversation. If two projects plausibly match, ask one short question before the first step that makes something.
+Find the project with `projects_list` or make one with `projects_create` (with a new `idempotencyKey`; a retry reuses it), and pass that `projectId` to every later call in this conversation. If two projects plausibly match, ask one short question before the first step that makes something.
 
 ## Rules
 - Fictional and adult. Never a real person's face or a lookalike, never a minor, never named after a real creator.

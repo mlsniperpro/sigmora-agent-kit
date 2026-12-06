@@ -10,7 +10,7 @@ description: "Use when the person wants an AI UGC video or UGC ad: a creator hol
 Make a UGC-style product video: a creator holding or using the product and saying why it matters, vertical, about 12 seconds. Decide, don't quiz: choose the best option and do the work; never end on a menu. Asked which is best or to improve something, give one answer and why it wins; asked to compare, give three options at most with your pick first, marked Recommended. Never write sexual or adult content; Sigmora does not make it.
 
 ## Start in one project
-Find the project with `projects_list` or make one with `projects_create`, and pass that `projectId` to every later call in this conversation. If two projects plausibly match, ask one short question before the first step that makes something.
+Find the project with `projects_list` or make one with `projects_create` (with a new `idempotencyKey`; a retry reuses it), and pass that `projectId` to every later call in this conversation. If two projects plausibly match, ask one short question before the first step that makes something.
 
 ## What makes a UGC ad work
 - The first two seconds show the product in a hand or in use, with a line that names the problem it solves. No logo intro, no greeting.

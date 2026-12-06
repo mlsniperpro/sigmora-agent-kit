@@ -15,7 +15,7 @@ Run the person's channel inside the brief they wrote: turn footage into finished
 3. Kill switch on: stop at once and tell the person. Do nothing else on the channel.
 
 ## Start in one project
-Find the project with `projects_list` or make one with `projects_create`, and pass that `projectId` to every later call in this conversation. If two projects plausibly match, ask one short question before the first step that makes something.
+Find the project with `projects_list` or make one with `projects_create` (with a new `idempotencyKey`; a retry reuses it), and pass that `projectId` to every later call in this conversation. If two projects plausibly match, ask one short question before the first step that makes something.
 
 ## Footage to a finished video
 1. Footage in: new footage reaches Sigmora from the person's devices; find it with `assets_list` and refer to it by id. Files you hold: `assets_upload_prepare`, upload, then `assets_upload_complete`. A public link: `assets_import`.

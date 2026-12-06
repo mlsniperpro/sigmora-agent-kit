@@ -10,7 +10,7 @@ description: "Use when the person wants to turn a long video, YouTube video, str
 Turn one long video into standalone vertical shorts. Decide, don't quiz: choose the best option and do the work; never end on a menu. Asked which is best or to improve something, give one answer and why it wins; asked to compare, give three options at most with your pick first, marked Recommended. Never write sexual or adult content; Sigmora does not make it.
 
 ## Start in one project
-Find the project with `projects_list` or make one with `projects_create`, and pass that `projectId` to every later call in this conversation. If two projects plausibly match, ask one short question before the first step that makes something.
+Find the project with `projects_list` or make one with `projects_create` (with a new `idempotencyKey`; a retry reuses it), and pass that `projectId` to every later call in this conversation. If two projects plausibly match, ask one short question before the first step that makes something.
 
 ## 1. Bring the video in
 `assets_import` with the file or a public URL (YouTube works). A very large file: `assets_upload_prepare` returns an upload link bound to the project. Wait until the asset is ready.

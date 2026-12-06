@@ -10,7 +10,7 @@ description: "Use when the person wants footage edited by text: cut by what was 
 Edit footage the way a good editor would, finding every edit by what was said instead of by timestamps. Decide, don't quiz: choose the best option and do the work; never end on a menu. Asked which is best or to improve something, give one answer and why it wins; asked to compare, give three options at most with your pick first, marked Recommended. Never write sexual or adult content; Sigmora does not make it.
 
 ## Start in one project
-Find the project with `projects_list` or make one with `projects_create`, and pass that `projectId` to every later call in this conversation. If two projects plausibly match, ask one short question before the first step that makes something.
+Find the project with `projects_list` or make one with `projects_create` (with a new `idempotencyKey`; a retry reuses it), and pass that `projectId` to every later call in this conversation. If two projects plausibly match, ask one short question before the first step that makes something.
 
 ## Edit with taste
 - The first two seconds earn the rest: open on the strongest line or image, never a greeting or a slow setup.
